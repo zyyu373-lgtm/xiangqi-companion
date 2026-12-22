@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="seal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c94a3a"/>
+      <stop offset="0.55" stop-color="#a82f25"/>
+      <stop offset="1" stop-color="#842018"/>
+    </linearGradient>
+    <radialGradient id="gloss" cx="0.3" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="25" fill="#122923"/>
+  <rect x="13" y="13" width="102" height="102" rx="20" fill="url(#seal)"/>
+  <rect x="13" y="13" width="102" height="102" rx="20" fill="url(#gloss)"/>
+  <rect x="21" y="21" width="86" height="86" rx="14" fill="none" stroke="#f8dfb0" stroke-opacity="0.52" stroke-width="2"/>
+  <text x="64" y="88" text-anchor="middle" font-family="KaiTi,STKaiti,'Noto Serif SC',serif" font-weight="700" font-size="68" fill="#fff1d2">弈</text>
+</svg>

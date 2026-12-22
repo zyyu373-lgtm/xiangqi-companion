@@ -1,0 +1,23 @@
+{
+  "appId": "com.banyi.xiangqi",
+  "appName": "伴弈",
+  "webDir": "public",
+  "backgroundColor": "#122923",
+  "loggingBehavior": "production",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#122923",
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "hidden": false
+    }
+  }
+}

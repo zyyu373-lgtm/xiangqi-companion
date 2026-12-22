@@ -1,0 +1,32 @@
+{
+  "name": "xiaokuihua-engine-xiangqi",
+  "version": "1.0.1",
+  "description": "葵花鱼（KuihuaFish）象棋引擎 (WebAssembly), for https://www.kuihuaqi.cn. KuihuaFish (a modified Pikafish 2026-09-06 with the Fairy-Stockfish xiangqi NNUE) compiled to WebAssembly: single-threaded with and without SIMD, and multi-threaded (pthreads); the CC0 network xiangqi-c07e94a5c7cb (gzip).",
+  "license": "GPL-3.0-or-later",
+  "author": "小葵花下棋 (https://www.kuihuaqi.cn)",
+  "homepage": "https://www.kuihuaqi.cn",
+  "keywords": [
+    "webassembly",
+    "wasm",
+    "xiangqi",
+    "engine"
+  ],
+  "files": [
+    "kuihuafish-mt.js",
+    "kuihuafish-mt.wasm",
+    "kuihuafish-nosimd.js",
+    "kuihuafish-nosimd.wasm",
+    "kuihuafish.js",
+    "kuihuafish.wasm",
+    "xiangqi-net.data",
+    "COPYING.md",
+    "NNUE-LICENSE.md",
+    "SOURCE.md",
+    "source/",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

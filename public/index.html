@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17332d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="伴弈：把老人真实落下的每一步录进来，再按他的棋力档位替你想一着。本机离线计算，棋谱只留在这台设备。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="伴弈">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>伴弈 · 同档象棋陪练</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#play-panel">跳到操作区</a>
+
+  <header class="topbar">
+    <div class="brand" aria-label="伴弈，同档象棋陪练">
+      <div class="brand-seal" aria-hidden="true"><span>弈</span></div>
+      <div class="brand-copy">
+        <h1>伴弈</h1>
+        <p>同档象棋陪练</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="engine-pill" id="engine-pill" data-state="checking" role="status">
+        <i aria-hidden="true"></i><span id="engine-pill-text">正在唤醒引擎</span>
+      </span>
+      <button class="top-btn flip-btn" id="flip-board" type="button" data-action="flip-board" title="在你方与老人那侧之间切换棋盘视角">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M19 8.5A7.5 7.5 0 0 0 5.6 6.4M5 4.5v3.2h3.2M5 15.5a7.5 7.5 0 0 0 13.4 2.1M19 19.5v-3.2h-3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>翻转棋盘</span>
+      </button>
+      <button class="top-btn" type="button" data-action="open-archive" aria-haspopup="dialog">
+        旧谱<span class="count-badge" id="archive-count" aria-label="旧谱数量">0</span>
+      </button>
+      <button class="top-btn" type="button" data-action="open-help" aria-haspopup="dialog">怎么用</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="table-area" id="table-area" aria-label="棋盘与对局双方">
+      <div class="player-strip player-strip--black" id="player-black">
+        <div class="player-avatar" aria-hidden="true">将</div>
+        <div class="player-names">
+          <span class="player-name" id="name-black">老人</span>
+          <span class="player-side">黑方 · 后手</span>
+        </div>
+        <span class="player-turn-tag" id="tag-black">正轮到</span>
+      </div>
+
+      <div class="board-shell">
+        <div class="board" id="board" role="group" aria-label="中国象棋棋盘。点选己方棋子，再点发亮的落点。">
+          <svg class="board-art" id="board-art" viewBox="0 0 900 1000" aria-hidden="true" focusable="false"></svg>
+          <div class="pieces-layer" id="pieces-layer"></div>
+          <svg class="arrow-layer" id="arrow-layer" viewBox="0 0 900 1000" aria-hidden="true" focusable="false"></svg>
+        </div>
+      </div>
+
+      <div class="player-strip player-strip--red" id="player-red">
+        <div class="player-avatar" aria-hidden="true">帅</div>
+        <div class="player-names">
+          <span class="player-name" id="name-red">你</span>
+          <span class="player-side">红方 · 先手</span>
+        </div>
+        <span class="player-turn-tag" id="tag-red">正轮到</span>
+      </div>
+    </section>
+
+    <aside class="side-panel" id="play-panel" aria-label="对局操作区">
+      <section class="turn-banner" id="turn-banner" aria-live="polite">
+        <div class="turn-copy">
+          <p class="turn-kicker">现在轮到</p>
+          <h2 id="turn-title"><span class="turn-stone" id="turn-stone" aria-hidden="true"></span><span id="turn-who">老人</span><span class="turn-side" id="turn-side">红方</span></h2>
+          <p class="turn-hint" id="turn-hint">把他刚下的一步点到棋盘上。</p>
+        </div>
+        <button class="swap-btn" id="swap-sides" type="button" data-action="swap-sides" title="交换老人执红或执黑，将新开一局">
+          <span id="swap-label">老人执红</span>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 7h11m0 0-3-3m3 3-3 3M17 17H6m0 0 3 3m-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </section>
+
+      <div class="ledger">
+        <section class="ledger-section level-section" aria-labelledby="level-heading">
+          <div class="section-head">
+            <h3 id="level-heading">老人棋力</h3>
+            <span class="section-note">在本机内比较，不代表真实段位</span>
+          </div>
+          <div class="level-tabs" id="level-tabs" role="radiogroup" aria-labelledby="level-heading"></div>
+          <p class="level-tagline" id="level-tagline"></p>
+          <button class="outline-btn estimate-btn" id="estimate-btn" type="button" data-action="estimate">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span id="estimate-label">估一估老人的档位</span>
+          </button>
+          <div class="estimate-result" id="estimate-result" hidden></div>
+        </section>
+
+        <div class="ledger-divider" aria-hidden="true"><span></span></div>
+
+        <section class="ledger-section advice-section" id="advice-card" aria-labelledby="advice-heading" aria-live="polite"></section>
+
+        <div class="ledger-divider" aria-hidden="true"><span></span></div>
+
+        <section class="ledger-section moves-section" aria-labelledby="moves-heading">
+          <div class="section-head">
+            <h3 id="moves-heading">对局棋谱</h3>
+            <span class="section-note" id="moves-summary">还没有落子</span>
+          </div>
+          <div class="score-sheet">
+            <div class="score-head" aria-hidden="true"><span>回合</span><span>红方</span><span>黑方</span></div>
+            <div class="move-list" id="move-list" role="list" aria-label="已落下的着法" tabindex="0"></div>
+          </div>
+          <div class="move-actions">
+            <button class="outline-btn" id="undo-btn" type="button" data-action="undo">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 7 4.5 11.5 9 16M5 11.5h8.5a5 5 0 0 1 0 10H11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              悔一步
+            </button>
+            <button class="outline-btn" id="new-game-btn" type="button" data-action="new-game">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              新开一局
+            </button>
+          </div>
+        </section>
+        <span class="ledger-watermark" aria-hidden="true">弈</span>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="page-footer">
+    <p><span id="engine-credit">引擎 Pikafish 2026-09-06 在本机计算</span><span aria-hidden="true"> · </span>没有账号，不上传棋谱</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog class="paper-dialog help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" type="submit" aria-label="关闭说明">×</button></form>
+      <p class="dialog-kicker">三步就能用</p>
+      <h2 id="help-title">怎么和老人下这盘棋</h2>
+      <ol class="help-steps">
+        <li><strong>开局先对好座位与视角。</strong>默认老人执红先走，你执黑；棋盘默认按你的视角、让你方在下。想换到老人那一侧看，或想把设备递过去，点右上方的「翻转棋盘」。要换执子颜色，点「老人执红」按钮；已经下过的棋会先存进旧谱。</li>
+        <li><strong>老人怎么下，你就怎么录。</strong>轮到老人时，点一下他要动的棋子，再点落点。下错了可以「悔一步」；不合规则的走法不会被记进去。</li>
+        <li><strong>轮到你，让电脑替你同档接招。</strong>可以直接在棋盘落子，也可以点「替我算一步」。看到大字记谱和金色箭头后，按「就走这步」才算真正落子；「换一招同档的」只换建议，不写棋谱。</li>
+      </ol>
+      <h3>「同等水平」是怎么算的</h3>
+      <p>电脑先请象棋引擎把这盘棋里<strong>所有合法走法</strong>都看一遍，给每一步的形势打分。桌面版由官方 Pikafish 计算，手机版由打包在应用内的葵花鱼 WASM 引擎离线计算；两者用的是同一套档位公式。每个档位有一个“失误倾向”：低档更愿意选分数差一些的走法，高档几乎总选最稳的。因此这里的同档，指的是<strong>和老人犯差不多大小、差不多频率的错误</strong>，再按这套习惯随机挑一着。</p>
+      <p>录下老人几步真实着法后，可以点「估一估」。应用会用同一套档位模型，比对老人实际走的棋有多接近各档的出手习惯，把最吻合的一档选上。它只根据这盘里老人执子颜色的真实着法判断，样本少时会标「仅供参考」。</p>
+      <div class="help-caveat">
+        <strong>请把它当作陪练，而不是老人本人或正式等级。</strong>
+        <p>档位强弱只在本应用内相对可比，不是棋协段位，也不是 Elo 评分；它不复刻某位老人的棋风，更不保证走得像人类。开局、中局和残局用的是同一套规则，没有联网学习。</p>
+      </div>
+      <h3>棋规口径</h3>
+      <p>按《象棋竞赛规则（2020 版）》的常用对弈规则：红先；将死或困毙都判走子方胜；连续 60 回合无吃子判和；双方均无进攻子力按简化条件判和；同一局面三次重复时，若循环中只有一方每一着都在将军，则长将方负，否则判和。兵卒、蹩马腿、塞象眼、炮隔子吃、将帅不可照面均已校验。</p>
+      <p class="muted">局限：长捉、长杀、一将一捉等需要裁判定性的复杂棋例不自动裁决，非长将的三次重复一律按和棋处理；没有计时、犯规次数与正式比赛程序。正式比赛请以裁判为准。</p>
+    </div>
+  </dialog>
+
+  <dialog class="paper-dialog archive-dialog" id="archive-dialog" aria-labelledby="archive-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" type="submit" aria-label="关闭旧谱">×</button></form>
+      <p class="dialog-kicker">留在这台设备上的记录</p>
+      <h2 id="archive-title">旧谱</h2>
+      <p class="archive-intro" id="archive-intro"></p>
+      <div class="archive-list" id="archive-list"></div>
+    </div>
+  </dialog>
+
+  <dialog class="paper-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="dialog-inner">
+      <h2 id="confirm-title">新开一局？</h2>
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button class="outline-btn" type="button" id="confirm-cancel">先不新开</button>
+        <button class="primary-btn" type="button" id="confirm-ok">新开一局</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/vendor/xiangqi.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.research/
+screenshots/_scratch/
+.DS_Store
+Thumbs.db
+
+# 本地环境与签名材料绝不入库
+.env
+.env.*
+*.jks
+*.keystore
+android/local.properties
+.idea/
+.vscode/

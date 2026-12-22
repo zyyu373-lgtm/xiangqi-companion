@@ -1,0 +1,26 @@
+{
+  "name": "xiangqi-companion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "伴弈：录入老人真实着法，按同档棋力替你对弈的离线中国象棋应用（桌面 Web + PWA + Android）",
+  "scripts": {
+    "start": "node src/server.mjs --open",
+    "serve": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "calibrate": "node scripts/calibrate.mjs",
+    "vendor:sync": "node scripts/sync-vendor.mjs",
+    "android:sync": "capacitor sync android",
+    "android:build": "node scripts/build-android.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}
